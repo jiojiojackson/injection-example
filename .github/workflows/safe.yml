@@ -1,0 +1,10 @@
+on:
+  pull_request:
+
+jobs:
+  example:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "PR title is ${PR_TITLE}"
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
