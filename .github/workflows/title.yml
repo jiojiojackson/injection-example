@@ -1,8 +1,14 @@
 on:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   example:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "PR title is ${{ github.event.pull_request.title }}"
+      - name: Print PR title safely
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: echo "PR title is ${PR_TITLE}"
